@@ -23,7 +23,7 @@ public static class PlayerStorage
         string json = File.ReadAllText(FilePath);
         List<Player>? players = JsonSerializer.Deserialize<List<Player>>(json, JsonSettings.Options);
 
-        // Kdyby byl soubor prázdný, vrátíme prázdný seznam
+        // Kdyby byl soubor prázdný, vrátíme prázdny seznam
         if (players == null)
             return new List<Player>();
 
