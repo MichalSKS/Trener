@@ -23,6 +23,8 @@ public partial class TrainingsPage : ContentPage
         BindableLayout.SetItemsSource(TrainingsLayout, trainings);
         CountLabel.Text = trainings.Count + " celkem";
         EmptyLabel.IsVisible = trainings.Count == 0;
+
+        StorageWarning.ShowIfAny(this);
     }
 
     // Klepnutí na trénink -> otevře se jeho detail s docházkou

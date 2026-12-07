@@ -21,6 +21,8 @@ public partial class HomePage : ContentPage
         // Počet hráčů na dlaždici Soupiska
         List<Player> players = PlayerStorage.LoadPlayers();
         RosterCountLabel.Text = TeamInfo.PlayersCount(players.Count) + " v týmu";
+
+        StorageWarning.ShowIfAny(this);
     }
 
     // "//roster" = přepne na záložku Soupiska ve spodní liště (Route v AppShell.xaml)

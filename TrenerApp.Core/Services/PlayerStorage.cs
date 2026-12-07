@@ -1,4 +1,3 @@
-using System.Text.Json;
 using TrenerApp.Core.Models;
 
 namespace TrenerApp.Core.Services;
@@ -12,29 +11,24 @@ public static class PlayerStorage
     // Načte všechny hráče ze souboru
     public static List<Player> LoadPlayers()
     {
+        // JsonFile vrátí null jen tehdy, když soubor ještě neexistuje.
+        // Poškozený soubor ošetří sám (záloha / prázdný seznam), aplikace nespadne.
+        List<Player>? players = JsonFile.LoadList<Player>(FilePath);
+
         // Při prvním spuštění soubor neexistuje -> vytvoříme ho z testovacích dat
-        if (!File.Exists(FilePath))
-        {
-            List<Player> samplePlayers = SampleData.CreatePlayers();
-            SavePlayers(samplePlayers);
-            return samplePlayers;
-        }
-
-        string json = File.ReadAllText(FilePath);
-        List<Player>? players = JsonSerializer.Deserialize<List<Player>>(json, JsonSettings.Options);
-
-        // Kdyby byl soubor prázdný, vrátíme prázdny seznam
         if (players == null)
-            return new List<Player>();
+        {
+            players = SampleData.CreatePlayers();
+            SavePlayers(players);
+        }
 
         // Seřadíme podle čísla dresu
         return players.OrderBy(p => p.JerseyNumber).ToList();
     }
 
-    // Uloží celý seznam hráčů do souboru (starý obsah se přepíše)
+    // Uloží celý seznam hráčů do souboru (bezpečně přes dočasný soubor)
     public static void SavePlayers(List<Player> players)
     {
-        string json = JsonSerializer.Serialize(players, JsonSettings.Options);
-        File.WriteAllText(FilePath, json);
+        JsonFile.SaveList(FilePath, players);
     }
 }

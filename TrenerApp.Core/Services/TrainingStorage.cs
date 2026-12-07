@@ -1,4 +1,3 @@
-using System.Text.Json;
 using TrenerApp.Core.Models;
 
 namespace TrenerApp.Core.Services;
@@ -11,20 +10,16 @@ public static class TrainingStorage
 
     public static List<Training> LoadTrainings()
     {
+        List<Training>? trainings = JsonFile.LoadList<Training>(FilePath);
+
         // Při prvním spuštění vytvoříme 3 testovací tréninky.
         // Docházka potřebuje Id hráčů, proto nejdřív načteme soupisku.
-        if (!File.Exists(FilePath))
+        if (trainings == null)
         {
             List<Player> players = PlayerStorage.LoadPlayers();
-            List<Training> sampleTrainings = SampleData.CreateTrainings(players);
-            SaveTrainings(sampleTrainings);
+            trainings = SampleData.CreateTrainings(players);
+            SaveTrainings(trainings);
         }
-
-        string json = File.ReadAllText(FilePath);
-        List<Training>? trainings = JsonSerializer.Deserialize<List<Training>>(json, JsonSettings.Options);
-
-        if (trainings == null)
-            return new List<Training>();
 
         // Nejnovější trénink bude nahoře
         return trainings.OrderByDescending(t => t.Date).ThenByDescending(t => t.StartTime).ToList();
@@ -32,7 +27,6 @@ public static class TrainingStorage
 
     public static void SaveTrainings(List<Training> trainings)
     {
-        string json = JsonSerializer.Serialize(trainings, JsonSettings.Options);
-        File.WriteAllText(FilePath, json);
+        JsonFile.SaveList(FilePath, trainings);
     }
 }

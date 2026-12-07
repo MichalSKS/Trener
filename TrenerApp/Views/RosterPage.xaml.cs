@@ -29,6 +29,8 @@ public partial class RosterPage : ContentPage
         BindableLayout.SetItemsSource(PlayersLayout, players);
         CountLabel.Text = TeamInfo.PlayersCount(players.Count);
         EmptyLabel.IsVisible = players.Count == 0;
+
+        StorageWarning.ShowIfAny(this);
     }
 
     // Klepnutí na hráče -> otevře se formulář s jeho údaji
