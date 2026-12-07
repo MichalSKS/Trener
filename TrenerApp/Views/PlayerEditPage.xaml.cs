@@ -1,3 +1,4 @@
+using System.Globalization;
 using TrenerApp.Core.Models;
 using TrenerApp.Core.Services;
 
@@ -53,6 +54,47 @@ public partial class PlayerEditPage : ContentPage
         LastNameEntry.Text = player.LastName;
         PositionPicker.SelectedIndex = (int)player.Position;
         NoteEditor.Text = player.Note;
+
+        // Datum narození je nepovinné, prázdné pole = datum není zadané
+        if (player.BirthDate != null)
+            BirthDateEntry.Text = player.BirthDate.Value.ToString("d.M.yyyy");
+    }
+
+    // Převede text z pole "Datum narození" na datum.
+    // Vrací true, když je text v pořádku (nebo prázdný), a false při chybě.
+    // Do errorMessage zapíše, co je špatně.
+    private static bool TryReadBirthDate(string? text, out DateTime? birthDate, out string errorMessage)
+    {
+        birthDate = null;
+        errorMessage = "";
+
+        // Mezery odstraníme, aby fungovalo "15.3.2010" i "15. 3. 2010"
+        string value = (text ?? "").Replace(" ", "");
+        if (value == "")
+            return true;   // nevyplněno = v pořádku, datum je nepovinné
+
+        DateTime date;
+        if (!DateTime.TryParseExact(value, "d.M.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+        {
+            errorMessage = "Zadejte datum ve tvaru den.měsíc.rok, např. 15.3.2010.";
+            return false;
+        }
+
+        if (date > DateTime.Today)
+        {
+            errorMessage = "Datum narození nemůže být v budoucnosti.";
+            return false;
+        }
+
+        // Rozumný rozsah: hráči mladší než 3 roky nebo starší než 80 let nedávají smysl
+        if (date > DateTime.Today.AddYears(-3) || date < DateTime.Today.AddYears(-80))
+        {
+            errorMessage = "Zkontrolujte rok narození, hráč by měl mít 3 až 80 let.";
+            return false;
+        }
+
+        birthDate = date;
+        return true;
     }
 
     private async void OnSaveClicked(object? sender, EventArgs e)
@@ -75,6 +117,15 @@ public partial class PlayerEditPage : ContentPage
             return;
         }
 
+        // Kontrola data narození (nepovinné, ale když je vyplněné, musí dávat smysl)
+        DateTime? birthDate;
+        string birthDateError;
+        if (!TryReadBirthDate(BirthDateEntry.Text, out birthDate, out birthDateError))
+        {
+            await DisplayAlertAsync("Datum narození", birthDateError, "OK");
+            return;
+        }
+
         List<Player> players = PlayerStorage.LoadPlayers();
 
         // Dva hráči nemůžou mít stejné číslo dresu
@@ -92,6 +143,7 @@ public partial class PlayerEditPage : ContentPage
         player.LastName = lastName;
         player.JerseyNumber = number;
         player.Position = (PlayerPosition)PositionPicker.SelectedIndex;
+        player.BirthDate = birthDate;
         player.Note = NoteEditor.Text?.Trim() ?? "";
 
         if (isNew)

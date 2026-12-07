@@ -52,6 +52,14 @@
                 </Border>
             </VerticalStackLayout>
 
+            <!-- Datum narození (nepovinné, ve formátu 15.3.2010) -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Datum narození (nepovinné)" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource InputBorder}" WidthRequest="180" HorizontalOptions="Start">
+                    <Entry x:Name="BirthDateEntry" Style="{StaticResource FormEntry}" Placeholder="např. 15.3.2010" MaxLength="12" />
+                </Border>
+            </VerticalStackLayout>
+
             <!-- Post (položky se doplní v kódu) -->
             <VerticalStackLayout Spacing="6">
                 <Label Text="Post" Style="{StaticResource FieldLabel}" />
