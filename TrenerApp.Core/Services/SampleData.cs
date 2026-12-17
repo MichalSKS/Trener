@@ -67,6 +67,23 @@ public static class SampleData
         return trainings;
     }
 
+    // 1 testovací zápas se základní sestavou 11 hráčů
+    public static List<Match> CreateMatches(List<Player> players)
+    {
+        List<Match> matches = new List<Match>();
+
+        matches.Add(new Match
+        {
+            Opponent = "SK Testov",
+            Date = new DateTime(2026, 10, 25),
+            StartTime = new TimeSpan(10, 0, 0),
+            IsHome = true,
+            StartingPlayerIds = IdsByNumbers(players, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+        });
+
+        return matches;
+    }
+
     // Najde hráče s danými čísly dresů a vrátí jejich Id
     private static List<Guid> IdsByNumbers(List<Player> players, params int[] numbers)
     {

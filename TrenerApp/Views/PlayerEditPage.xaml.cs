@@ -184,6 +184,14 @@ public partial class PlayerEditPage : ContentPage
         }
         TrainingStorage.SaveTrainings(trainings);
 
+        // ...a ze sestav zápasů
+        List<Match> matches = MatchStorage.LoadMatches();
+        foreach (Match match in matches)
+        {
+            match.StartingPlayerIds.Remove(player.Id);
+        }
+        MatchStorage.SaveMatches(matches);
+
         await Navigation.PopAsync();
     }
 

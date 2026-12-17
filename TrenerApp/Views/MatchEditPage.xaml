@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:TrenerApp.Views"
+             x:Class="TrenerApp.Views.MatchEditPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             Title="Zápas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,32" Spacing="18">
+
+            <!-- Šipka zpět a nadpis -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <ImageButton Source="ic_back.png"
+                             WidthRequest="46"
+                             HeightRequest="46"
+                             Padding="12"
+                             CornerRadius="12"
+                             BorderColor="{StaticResource CardBorder}"
+                             BorderWidth="1"
+                             BackgroundColor="{StaticResource Surface}"
+                             Clicked="OnBackClicked" />
+                <Label x:Name="ModeLabel"
+                       Grid.Column="1"
+                       Style="{StaticResource Overline}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="Zápas" Style="{StaticResource PageTitle}" FontSize="30" />
+
+            <!-- Soupeř -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Soupeř" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry x:Name="OpponentEntry" Style="{StaticResource FormEntry}" Placeholder="např. SK Testov" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Datum a čas vedle sebe -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Datum" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <DatePicker x:Name="MatchDatePicker"
+                                    Format="d. M. yyyy"
+                                    FontSize="17"
+                                    TextColor="{StaticResource TextPrimary}" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Začátek" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <TimePicker x:Name="StartTimePicker"
+                                    Format="HH:mm"
+                                    FontSize="17"
+                                    TextColor="{StaticResource TextPrimary}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Doma / venku -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Místo" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Picker x:Name="PlacePicker" FontSize="17" TextColor="{StaticResource TextPrimary}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Základní sestava -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                <Label Text="Základní sestava"
+                       FontSize="20"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource TextPrimary}" />
+                <Label x:Name="LineupLabel"
+                       Grid.Column="1"
+                       FontSize="14"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="0,-8,0,0">
+                <!-- Pro každého hráče ze soupisky jeden řádek se zaškrtávátkem -->
+                <VerticalStackLayout x:Name="LineupLayout">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="views:LineupRow">
+                            <VerticalStackLayout>
+                                <BoxView HeightRequest="1"
+                                         Color="{StaticResource CardBorder}"
+                                         IsVisible="{Binding ShowLine}" />
+                                <Grid ColumnDefinitions="36,*,Auto" Padding="16,6">
+                                    <Label Text="{Binding Player.JerseyNumber}"
+                                           FontSize="14"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource TextMuted}"
+                                           VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="{Binding Player.FullName}"
+                                               FontSize="17"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource TextPrimary}" />
+                                        <Label Text="{Binding Player.PositionLabel}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                    <!-- Mode=TwoWay: zaškrtnutí se zapíše zpátky do IsStarting -->
+                                    <CheckBox Grid.Column="2"
+                                              IsChecked="{Binding IsStarting, Mode=TwoWay}"
+                                              Color="{StaticResource Primary}"
+                                              CheckedChanged="OnLineupChanged" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Zaškrtněte hráče do základní sestavy (nejvýše 11)."
+                   FontSize="13"
+                   TextColor="{StaticResource TextMuted}"
+                   Margin="4,-10,0,0" />
+
+            <Button Text="Uložit zápas"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,8,0,0"
+                    Clicked="OnSaveClicked" />
+
+            <!-- Smazání jen u existujícího zápasu -->
+            <Button x:Name="DeleteButton"
+                    Text="Smazat zápas"
+                    Style="{StaticResource DangerButton}"
+                    Clicked="OnDeleteClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -19,6 +19,7 @@ namespace TrenerApp
             // Soubor s hráči bude ve složce, kam si aplikace smí ukládat data
             PlayerStorage.FilePath = Path.Combine(FileSystem.AppDataDirectory, "players.json");
             TrainingStorage.FilePath = Path.Combine(FileSystem.AppDataDirectory, "trainings.json");
+            MatchStorage.FilePath = Path.Combine(FileSystem.AppDataDirectory, "matches.json");
             TimerStorage.FilePath = Path.Combine(FileSystem.AppDataDirectory, "timer.json");
 
 #if DEBUG
