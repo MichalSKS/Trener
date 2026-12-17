@@ -18,6 +18,7 @@ public partial class TimerPage : ContentPage
         InitializeComponent();
 
         settings = TimerStorage.Load();
+        TimerSignal.Load();
 
         clock = Dispatcher.CreateTimer();
         clock.Interval = TimeSpan.FromMilliseconds(100);
@@ -69,9 +70,9 @@ public partial class TimerPage : ContentPage
         if (settings.SoundEnabled)
         {
             if (phaseChanged)
-                TimerSignal.Long();
+                TimerSignal.PhaseStarted(timer.Phase);
             else if (timer.SecondsLeft <= 3)
-                TimerSignal.Short();
+                TimerSignal.Countdown();
         }
 
         if (timer.Phase == TimerPhase.Finished)
