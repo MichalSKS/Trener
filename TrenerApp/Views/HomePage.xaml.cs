@@ -40,4 +40,10 @@ public partial class HomePage : ContentPage
     {
         await Shell.Current.GoToAsync("//matches");
     }
+
+    // Časovač není záložka, otevře se jako nová stránka se šipkou zpět
+    private async void OnTimerTapped(object? sender, TappedEventArgs e)
+    {
+        await Navigation.PushAsync(new TimerPage());
+    }
 }

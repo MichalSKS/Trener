@@ -68,7 +68,7 @@
 
                 <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{StaticResource TileSand}" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="18">
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnTrainingsTapped" />
+                        <TapGestureRecognizer Tapped="OnTimerTapped" />
                     </Border.GestureRecognizers>
                     <Grid RowDefinitions="Auto,*,Auto,Auto">
                         <Image Source="ic_tile_timer.png" WidthRequest="30" HeightRequest="30" HorizontalOptions="Start" />

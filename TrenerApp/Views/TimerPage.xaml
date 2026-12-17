@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrenerApp.Views.TimerPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             Title="Časovač">
+
+    <ContentPage.Resources>
+        <!-- Velké tlačítko − a + u nastavení -->
+        <Style TargetType="Button" x:Key="StepButton">
+            <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="WidthRequest" Value="50" />
+            <Setter Property="HeightRequest" Value="50" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,32" Spacing="18">
+
+            <!-- Šipka zpět a nadpis -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <ImageButton Source="ic_back.png"
+                             WidthRequest="46"
+                             HeightRequest="46"
+                             Padding="12"
+                             CornerRadius="12"
+                             BorderColor="{StaticResource CardBorder}"
+                             BorderWidth="1"
+                             BackgroundColor="{StaticResource Surface}"
+                             Clicked="OnBackClicked" />
+                <Label Grid.Column="1" Text="Časovač" Style="{StaticResource PageTitle}" FontSize="30" VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Velký panel s odpočtem, barva ukazuje interval / přestávku -->
+            <Border x:Name="TimerPanel" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20,28">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="PhaseLabel" FontSize="22" FontFamily="OpenSansSemibold" TextColor="White" HorizontalOptions="Center" />
+                    <Label x:Name="TimeLabel" FontSize="92" FontFamily="OpenSansSemibold" TextColor="White" HorizontalOptions="Center" />
+                    <Label x:Name="RoundLabel" FontSize="18" TextColor="White" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" />
+            <Button x:Name="ResetButton" Text="Ukončit" Style="{StaticResource DangerButton}" Clicked="OnResetClicked" />
+
+            <!-- Nastavení je vidět, jen když časovač neběží -->
+            <Border x:Name="SettingsCard" Style="{StaticResource Card}">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto,80,Auto" Padding="16,8">
+                        <Label Text="Interval" FontSize="17" FontFamily="OpenSansSemibold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="−" Style="{StaticResource StepButton}" SemanticProperties.Description="Interval: ubrat" Clicked="OnWorkMinus" />
+                        <Label x:Name="WorkLabel" Grid.Column="2" FontSize="20" FontFamily="OpenSansSemibold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="3" Text="+" Style="{StaticResource StepButton}" SemanticProperties.Description="Interval: přidat" Clicked="OnWorkPlus" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource CardBorder}" />
+                    <Grid ColumnDefinitions="*,Auto,80,Auto" Padding="16,8">
+                        <Label Text="Přestávka" FontSize="17" FontFamily="OpenSansSemibold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="−" Style="{StaticResource StepButton}" SemanticProperties.Description="Přestávka: ubrat" Clicked="OnRestMinus" />
+                        <Label x:Name="RestLabel" Grid.Column="2" FontSize="20" FontFamily="OpenSansSemibold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="3" Text="+" Style="{StaticResource StepButton}" SemanticProperties.Description="Přestávka: přidat" Clicked="OnRestPlus" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource CardBorder}" />
+                    <Grid ColumnDefinitions="*,Auto,80,Auto" Padding="16,8">
+                        <Label Text="Opakování" FontSize="17" FontFamily="OpenSansSemibold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="−" Style="{StaticResource StepButton}" SemanticProperties.Description="Opakování: ubrat" Clicked="OnRoundsMinus" />
+                        <Label x:Name="RoundsLabel" Grid.Column="2" FontSize="20" FontFamily="OpenSansSemibold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="3" Text="+" Style="{StaticResource StepButton}" SemanticProperties.Description="Opakování: přidat" Clicked="OnRoundsPlus" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource CardBorder}" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="16,8">
+                        <Label Text="Zvuk a vibrace" FontSize="17" FontFamily="OpenSansSemibold" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Switch x:Name="SoundSwitch" Grid.Column="1" OnColor="{StaticResource Primary}" Toggled="OnSoundToggled" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
