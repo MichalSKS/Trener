@@ -112,6 +112,9 @@ public partial class MatchEditPage : ContentPage
         match.IsHome = PlacePicker.SelectedIndex == 0;
         match.StartingPlayerIds = starters.Select(p => p.Id).ToList();
 
+        // Kdo už v sestavě není, nemůže mít ani hodnocení
+        match.Ratings.RemoveAll(r => !match.StartingPlayerIds.Contains(r.PlayerId));
+
         List<Match> matches = MatchStorage.LoadMatches();
         if (isNew)
         {

@@ -27,7 +27,7 @@
                                TextColor="{StaticResource Primary}" />
                     </Border>
                 </Grid>
-                <Label Text="Zápasy a základní sestava" Style="{StaticResource PageSubtitle}" />
+                <Label Text="Sestavy, výsledky a hodnocení" Style="{StaticResource PageSubtitle}" />
 
                 <Grid ColumnDefinitions="*,Auto" Margin="4,16,4,0">
                     <Label Text="ZÁPAS" Style="{StaticResource Overline}" />
@@ -43,7 +43,7 @@
                                     <TapGestureRecognizer Tapped="OnMatchTapped" />
                                 </Border.GestureRecognizers>
 
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="14">
                                     <!-- Datum ve čtverečku (den a zkratka měsíce) -->
                                     <Border WidthRequest="52"
                                             HeightRequest="52"
@@ -81,6 +81,20 @@
                                            TextColor="{StaticResource Primary}"
                                            VerticalOptions="Center"
                                            Margin="0,0,8,0" />
+
+                                    <!-- Výsledek a hodnocení, jen u odehraného zápasu -->
+                                    <Button Grid.Row="1"
+                                            Grid.ColumnSpan="3"
+                                            Text="{Binding RatingLabel}"
+                                            IsVisible="{Binding IsPlayed}"
+                                            BackgroundColor="{StaticResource Secondary}"
+                                            TextColor="{StaticResource Primary}"
+                                            FontFamily="OpenSansSemibold"
+                                            FontSize="15"
+                                            CornerRadius="10"
+                                            HeightRequest="48"
+                                            Margin="0,12,0,0"
+                                            Clicked="OnRateClicked" />
                                 </Grid>
                             </Border>
                         </DataTemplate>

@@ -26,7 +26,18 @@ public partial class RosterPage : ContentPage
     {
         List<Player> players = PlayerStorage.LoadPlayers();
 
-        BindableLayout.SetItemsSource(PlayersLayout, players);
+        List<Match> matches = MatchStorage.LoadMatches();
+
+        List<RosterRow> rows = new List<RosterRow>();
+        foreach (Player player in players)
+        {
+            RosterRow row = new RosterRow();
+            row.Player = player;
+            row.Average = RatingHistory.Average(RatingHistory.ForPlayer(player.Id, matches));
+            rows.Add(row);
+        }
+
+        BindableLayout.SetItemsSource(PlayersLayout, rows);
         CountLabel.Text = TeamInfo.PlayersCount(players.Count);
         EmptyLabel.IsVisible = players.Count == 0;
 
@@ -37,7 +48,7 @@ public partial class RosterPage : ContentPage
     private async void OnPlayerTapped(object? sender, TappedEventArgs e)
     {
         Border border = (Border)sender!;
-        Player player = (Player)border.BindingContext;
+        Player player = ((RosterRow)border.BindingContext).Player;
 
         await Navigation.PushAsync(new PlayerEditPage(player));
     }

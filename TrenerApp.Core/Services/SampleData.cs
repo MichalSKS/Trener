@@ -67,19 +67,30 @@ public static class SampleData
         return trainings;
     }
 
-    // 1 testovací zápas se základní sestavou 11 hráčů
+    // 1 testovací zápas se základní sestavou 11 hráčů, výsledkem a hodnocením
     public static List<Match> CreateMatches(List<Player> players)
     {
         List<Match> matches = new List<Match>();
 
-        matches.Add(new Match
+        Match match = new Match
         {
             Opponent = "SK Testov",
             Date = new DateTime(2026, 10, 25),
             StartTime = new TimeSpan(10, 0, 0),
             IsHome = true,
-            StartingPlayerIds = IdsByNumbers(players, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
-        });
+            StartingPlayerIds = IdsByNumbers(players, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11),
+            OurGoals = 3,
+            OpponentGoals = 1
+        };
+
+        // Hvězdičky pro hráče v pořadí podle sestavy
+        int[] stars = { 4, 3, 5, 4, 3, 4, 2, 4, 5, 5, 3 };
+        for (int i = 0; i < match.StartingPlayerIds.Count && i < stars.Length; i++)
+        {
+            match.Ratings.Add(new PlayerRating { PlayerId = match.StartingPlayerIds[i], Stars = stars[i] });
+        }
+
+        matches.Add(match);
 
         return matches;
     }

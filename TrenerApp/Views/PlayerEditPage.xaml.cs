@@ -58,6 +58,23 @@ public partial class PlayerEditPage : ContentPage
         // Datum narození je nepovinné, prázdné pole = datum není zadané
         if (player.BirthDate != null)
             BirthDateEntry.Text = player.BirthDate.Value.ToString("d.M.yyyy");
+
+        ShowRatings();
+    }
+
+    // Předchozí hodnocení hráče ze zápasů (u nového hráče se neukazuje)
+    private void ShowRatings()
+    {
+        RatingsSection.IsVisible = !isNew;
+        if (isNew)
+            return;
+
+        List<RatingRecord> records = RatingHistory.ForPlayer(player.Id, MatchStorage.LoadMatches());
+        BindableLayout.SetItemsSource(RatingsLayout, records);
+        NoRatingsLabel.IsVisible = records.Count == 0;
+
+        double? average = RatingHistory.Average(records);
+        AverageLabel.Text = average == null ? "" : "průměr " + average.Value.ToString("0.0", new CultureInfo("cs-CZ"));
     }
 
     // Převede text z pole "Datum narození" na datum.
@@ -184,11 +201,11 @@ public partial class PlayerEditPage : ContentPage
         }
         TrainingStorage.SaveTrainings(trainings);
 
-        // ...a ze sestav zápasů
+        // ...a ze sestav a hodnocení zápasů
         List<Match> matches = MatchStorage.LoadMatches();
         foreach (Match match in matches)
         {
-            match.StartingPlayerIds.Remove(player.Id);
+            match.RemovePlayer(player.Id);
         }
         MatchStorage.SaveMatches(matches);
 

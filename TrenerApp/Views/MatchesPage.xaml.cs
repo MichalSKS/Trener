@@ -36,6 +36,15 @@ public partial class MatchesPage : ContentPage
         await Navigation.PushAsync(new MatchEditPage(match));
     }
 
+    // Tlačítko u odehraného zápasu -> výsledek a hodnocení hráčů
+    private async void OnRateClicked(object? sender, EventArgs e)
+    {
+        Button button = (Button)sender!;
+        Match match = (Match)button.BindingContext;
+
+        await Navigation.PushAsync(new MatchRatingPage(match));
+    }
+
     // Tlačítko + -> nový zápas
     private async void OnAddClicked(object? sender, EventArgs e)
     {
